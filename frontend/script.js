@@ -120,7 +120,7 @@ async function summarize() {
 
     try {
         // Calling your FastAPI Backend
-        const response = await fetch("http://127.0.0.1:8000/summarize", {
+        const response = await fetch("https://radas-lab-b.onrender.com/summarize", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ 
@@ -195,7 +195,7 @@ async function submitAuth() {
     const payload = authMode === "login" ? { email, password } : { email, password, username };
     
     try {
-        const res = await fetch(`http://127.0.0.1:8000${endpoint}`, {
+        const res = await fetch(`https://radas-lab-b.onrender.com${endpoint}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
@@ -258,7 +258,7 @@ async function loadHistory() {
     historyList.innerHTML = "<p>Loading history...</p>";
 
     try {
-        const res = await fetch(`http://127.0.0.1:8000/history/${currentUser}`);
+        const res = await fetch(`https://radas-lab-b.onrender.com/history/${currentUser}`);
         const data = await res.json();
 
         if (data.history.length === 0) {

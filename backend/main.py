@@ -5,6 +5,7 @@ from pydantic import BaseModel
 from groq import Groq
 from supabase import create_client, Client
 from dotenv import load_dotenv
+from typing import Optional
 
 load_dotenv()
 
@@ -15,6 +16,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
     allow_methods=["*"],
+    allow_credentials=True,
     allow_headers=["*"],
 )
 
@@ -26,13 +28,13 @@ supabase: Client = create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_
 class SummarizeRequest(BaseModel):
     text: str
     max_length: int = 200
-    user_id: str = None  # NEW: Optional user ID
+    user_id: Optional[str] = None
 
 # --- UPDATE YOUR AUTH MODEL ---
 class AuthRequest(BaseModel):
     email: str
     password: str
-    username: str = None  # NEW: Add an optional username field
+    username: Optional[str] = None  # NEW: Add an optional username field
 
 # --- UPDATED AUTHENTICATION ENDPOINTS ---
 @app.post("/signup")
