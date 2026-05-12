@@ -11,6 +11,10 @@ load_dotenv()
 
 app = FastAPI(title="Context-Aware Summarization API")
 
+@app.get("/")
+async def root():
+    return {"message": "RADASLab API is live and running!"}
+
 # CORS setup for frontend
 app.add_middleware(
     CORSMiddleware,
