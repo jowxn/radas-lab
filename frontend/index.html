@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RADASLab | Context-Aware Summarization</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Tell PDF.js where to find its worker script
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+</head>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">RADASLab</div>
+        <div class="nav-links">
+            <a href="#" onclick="showLanding()">Home</a>
+            <a href="#how-it-works">Features</a>
+            <a href="#about">About</a>
+            <a href="#pricing">Pricing</a>
+        </div>
+        <div class="nav-controls" id="navAuthArea">
+            <button id="themeToggle" class="icon-btn">🌙</button>
+            <button class="btn text-btn" onclick="openAuth('login')">Log In</button>
+            <button class="btn primary-btn" onclick="openAuth('signup')">Sign Up</button>
+        </div>
+    </nav>
+
+    <div id="landingView">
+        
+        <header class="hero">
+            <div class="hero-glass-panel">
+                <div class="hero-badges">
+                    <span class="badge-pill">⚡ Llama 3 Powered</span>
+                    <span class="badge-pill">🔒 Fact-Checked</span>
+                </div>
+
+                <h1>Context-Aware AI Summarization</h1>
+                <p id="welcomeMessage" style="color: var(--primary-color); font-weight: bold; font-size: 1.2rem; margin-bottom: 0.5rem; display: none;"></p>
+                <p>Powered by Retrieval-Augmented Dual-Attention Mechanisms and Groq Inference.</p>
+                <button class="btn primary-btn large-btn" onclick="showApp()">Get Started</button>
+
+                <div class="trust-row">
+                    <p>Built with enterprise-grade technology</p>
+                    <div class="tech-logos">
+                        <span>FastAPI</span> &bull; <span>Supabase</span> &bull; <span>PyTorch</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section id="how-it-works" class="section-container">
+            <h2>How It Works</h2>
+            <div class="workflow-grid">
+                <div class="workflow-card">
+                    <h3>1. Input Text</h3>
+                    <p>Provide long-form documents or raw text inputs.</p>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-card">
+                    <h3>2. Dual-Attention Processing</h3>
+                    <p>Our custom architecture evaluates text semantics and external facts simultaneously.</p>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-card">
+                    <h3>3. Fact-Checked Summary</h3>
+                    <p>Receive a highly accurate, hallucination-free abstractive summary.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section-container bg-alt">
+            <h2>About The Architecture</h2>
+            <p style="max-width: 800px; margin: 0 auto; line-height: 1.8;">
+                RADAS (Retrieval-Augmented Dual-Attention Summarization) is a patent-pending academic research project. By fusing transformer self-attention with a dynamic knowledge-retrieval gate, RADAS solves the "hallucination" problem inherent in standard abstractive models, delivering research-grade accuracy.
+            </p>
+        </section>
+
+        <section id="pricing" class="section-container">
+            <h2>Pricing Plans</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">$0<span>/mo</span></div>
+                    <ul>
+                        <li>Up to 1,000 words per request</li>
+                        <li>Standard processing speed</li>
+                        <li>Web interface only</li>
+                    </ul>
+                </div>
+                <div class="pricing-card highlighted">
+                    <div class="badge">Recommended</div>
+                    <h3>Pro</h3>
+                    <div class="price">$29<span>/mo</span></div>
+                    <ul>
+                        <li>Unlimited length</li>
+                        <li>Custom attention visualization</li>
+                        <li>API Access included</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <h3>Plus</h3>
+                    <div class="price">$12<span>/mo</span></div>
+                    <ul>
+                        <li>File uploads (.txt, .pdf)</li>
+                        <li>Longer context windows</li>
+                        <li>Priority processing</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="appView" style="display: none;">
+        <div class="app-container">
+            <h2>Document Summarizer</h2>
+            
+            <div class="upload-zone" id="dropZone">
+                <p>Drag & Drop a .txt or .pdf file here or <span style="color: var(--primary-color); cursor: pointer; text-decoration: underline;" onclick="document.getElementById('fileInput').click()">click to upload</span></p>
+                <input type="file" id="fileInput" accept=".txt, .pdf" style="display: none;">
+            </div>
+
+            <textarea id="inputText" placeholder="Or paste your long text document here..."></textarea>
+            
+            <button id="summarizeBtn" class="btn primary-btn large-btn" style="width: 100%; margin-top: 1rem;" onclick="summarize()">Summarize Document</button>
+
+            <div id="resultBox" class="result-box">
+                <h3>Generated Summary:</h3>
+                <p id="summaryOutput"></p>
+            </div>
+        </div>
+    </div>
+    <div id="authModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAuth()">&times;</span>
+            <h2 id="authTitle">Log In</h2>
+            <input type="text" id="authUsername" placeholder="Choose a Username" style="display: none;">
+            <input type="email" id="authEmail" placeholder="Email Address">
+            <input type="password" id="authPassword" placeholder="Password">
+            <button class="btn primary-btn" style="width: 100%; margin-top: 1rem;" onclick="submitAuth()">Submit</button>
+            <p class="auth-switch" onclick="toggleAuthMode()">Need an account? <span>Sign Up</span></p>
+        </div>
+    </div>
+
+    <div id="historyView" style="display: none;" class="app-container">
+        <h2>My Summarization History</h2>
+        <button class="btn text-btn" onclick="showApp()">← Back to Summarizer</button>
+        <div id="historyList"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
